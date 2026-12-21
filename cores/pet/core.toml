@@ -1,0 +1,8 @@
+# The core's descriptor. Moved from TRX64U-MultiCore (PROVENANCE.md). The gateware's build variant is in build.tcl, not here.
+id           = "pet"
+name         = "Commodore PET"
+short        = "PET"
+version      = "0.3.0"
+experimental = false
+layer2_extra = ["av_v60"]
+icon         = "logo/icon.rgb565"
