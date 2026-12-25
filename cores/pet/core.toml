@@ -2,7 +2,7 @@
 id           = "pet"
 name         = "Commodore PET"
 short        = "PET"
-version      = "0.3.0"
+version      = "0.4.0"
 experimental = false
 layer2_extra = ["av_v60"]
 icon         = "logo/icon.rgb565"

@@ -4,7 +4,7 @@ The Commodore PET / CBM series for TRX64U MultiCore on the C64 Ultimate and the 
 
 | Core | Folder | Version |
 |---|---|---|
-| Commodore PET | `cores/pet/` | 0.3.0 |
+| Commodore PET | `cores/pet/` | 0.4.0 |
 
 Each core is a large core: its own bitstream, its own `.cor`, its own app. State in the registry: maintained.
 
