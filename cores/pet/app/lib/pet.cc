@@ -220,7 +220,7 @@ static void list_missing_roms(CoreCtx *c, OpOut &o)
 {
     static const struct { int role; const char *label; } roles[4] = { { PET_R_BASIC, "BASIC" }, { PET_R_EDITOR, "Editor" }, { PET_R_KERNAL, "KERNAL" }, { PET_R_CHAR, "Characters" } };
     int model = pet_model(c);
-    int len = snprintf(o.msg, o.msglen, "ROM files of the %s in cores/pet/roms, then choose Reload ROMs:", model_names[model]);
+    int len = snprintf(o.msg, o.msglen, "ROM files of the %s in cores/pet/roms, then choose Restart Core:", model_names[model]);
     char hit[56];
     for (int i = 0; i < 4; i++) {
         const char *names[6];
