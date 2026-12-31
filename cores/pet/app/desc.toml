@@ -77,6 +77,11 @@ names = ["basic-4.901465-23-20-21.bin", "basic-2.901465-01-02.bin", "basic-1.901
 sizes = [8192, 12288]
 required = true
 put_op = "pet.put_basic"
+sha1 = [
+    "d70bec479e1e3a0d0908a4897066e9959bbc11c8 901465-23-20-21 BASIC 4",
+    "9322a9f0354b9049847d98d3a045fbec860a6264 901465-01-02 BASIC 2",
+    "3be9cd41b646fefa00d80f1c3433a06146e97c59 901439-09-05-02-06",
+]
 
 [[rom]]
 role = "Editor"
@@ -84,6 +89,15 @@ names = ["edit-4-40-n-60Hz.901499-01.bin", "edit-4-40-n-50Hz.901498-01.bin", "ed
 sizes = [2048]
 required = true
 put_op = "pet.put_editor"
+sha1 = [
+    "8cbf086c1ce4dfb2a2fe24c47476dfb878493dee 901499-01 40N 60Hz",
+    "05af284c914d53a52987b5f602466de75765f650 901498-01 40N 50Hz",
+    "c605fa343fd77c73cbe1e0e9567e2f014f6e7e30 901474-03 80B 60Hz",
+    "66887061b6c4ebef7d6efb90af9afd5e2c3b08ba 901474-04 80B 50Hz",
+    "5e5502ce32f5a7e387d65efe058916282041e54b 901447-24 BASIC 2 N",
+    "174ace3a8c0348cd21d39cc864e2adc58b0101a9 901474-01 BASIC 2 B",
+    "f02f5fb492ba93dbbd390f24c10f7a832dec432a 901439-03 BASIC 1",
+]
 
 [[rom]]
 role = "KERNAL"
@@ -91,6 +105,11 @@ names = ["kernal-4.901465-22.bin", "kernal-2.901465-03.bin", "kernal-1.901439-04
 sizes = [4096]
 required = true
 put_op = "pet.put_kernal"
+sha1 = [
+    "96a0fa56e0c937da92971d9c99d504e44e898806 901465-22 BASIC 4",
+    "38742bdf449f629bcba6276ef24d3daeb7da6e84 901465-03 BASIC 2",
+    "32dc08828e88c74d6433156e64d402b564556308 901439-04-07 BASIC 1",
+]
 
 [[rom]]
 role = "Characters"
@@ -98,6 +117,11 @@ names = ["characters.901640-01.bin", "characters-2.901447-10.bin", "characters-1
 sizes = [2048, 4096]
 required = true
 put_op = "pet.put_char"
+sha1 = [
+    "bf346f11595a3e65e55d6aeeaa2c0cec807b66c7 901640-01 SuperPET",
+    "0157a2d55b7ac4eaeb38475889ebeea52e2593db 901447-10",
+    "3e067cc621e4beafca2b90cb8f6dba975df2855b 901447-08 PET 2001",
+]
 
 # the disk drive's (optional: the drive setting names the pair that is put)
 [[rom]]
@@ -105,6 +129,9 @@ role = "4040 DOS"
 names = ["dos4040-901468-14-16.bin", "dos4040.bin"]
 sizes = [12288]
 put_op = "pet.put_dos4040"
+sha1 = [
+    "245abbe76581558d270cdbb6fe55f56748403d8e 901468-14-16",
+]
 
 [[rom]]
 role = "4040 controller"
@@ -117,6 +144,9 @@ role = "8250 DOS"
 names = ["dos1001-901887+8-01.bin", "dos8250.bin", "dos1001", "dos1001.bin"]
 sizes = [16384]
 put_op = "pet.put_dos8250"
+sha1 = [
+    "d50b093828888146596f17ae0df9ef3dfde71b05 901887+8-01",
+]
 
 [[rom]]
 role = "8250 controller"
@@ -130,36 +160,54 @@ role = "Waterloo A000"
 names = ["waterloo-a000.901898-01.bin"]
 sizes = [4096]
 put_op = "pet.put_wl_a"
+sha1 = [
+    "0414b3ab847c8977eb05c2fcc72efcf2f9d92871 901898-01",
+]
 
 [[rom]]
 role = "Waterloo B000"
 names = ["waterloo-b000.901898-02.bin"]
 sizes = [4096]
 put_op = "pet.put_wl_b"
+sha1 = [
+    "df154939b934d0aeeb376813ec1ba0d43c2a3378 901898-02",
+]
 
 [[rom]]
 role = "Waterloo C000"
 names = ["waterloo-c000.901898-03.bin"]
 sizes = [4096]
 put_op = "pet.put_wl_c"
+sha1 = [
+    "6c5b0cce97068f8841112ba6d5cd8e568b562fa3 901898-03",
+]
 
 [[rom]]
 role = "Waterloo D000"
 names = ["waterloo-d000.901898-04.bin"]
 sizes = [4096]
 put_op = "pet.put_wl_d"
+sha1 = [
+    "b42a2050a319a1ffca7868a8d8d635fadd37ec37 901898-04",
+]
 
 [[rom]]
 role = "Waterloo E000"
 names = ["waterloo-e000.901897-01.bin"]
 sizes = [4096, 2048]
 put_op = "pet.put_wl_e"
+sha1 = [
+    "e8ce8347451a001214a5e71a13081b38b4be23bc 901897-01",
+]
 
 [[rom]]
 role = "Waterloo F000"
 names = ["waterloo-f000.901898-05.bin"]
 sizes = [4096]
 put_op = "pet.put_wl_f"
+sha1 = [
+    "9b4a5134d20345171e7303445f87c4e0b9addc96 901898-05",
+]
 
 # ---- settings: bits of the core's registers. The SuperPET (model 5) is an 8032 plus its board; "2001 + BASIC 2" is the 2001 board with the 3032's ROM set and comes last so that
 # the stored settings of the other models keep their index. PET_MODEL's byte is the board (pet_hw_model)
