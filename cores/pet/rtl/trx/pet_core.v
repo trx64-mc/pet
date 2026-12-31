@@ -20,6 +20,7 @@ module pet_core (
     input  wire        halt_req,                    // the app's pause (sys_clk)
     output wire        halted,
     output wire        running,                     // out of reset (case LED 1)
+    output reg         drive_act,                   // a drive of the unit is active (sys_clk; the host's drive LED, T385)
 
     input  wire [63:0] keys,
     input  wire [4:0]  joy1,                        // the host's joystick ports: pad-to-keys (pet_padkeys, T216 P4)
@@ -393,6 +394,7 @@ module pet_core (
     // the drives' registers and flags (used by pet_regs below and pet_ieee)
     wire       d_en, d_4040, d_led_e;
     wire [1:0] d_ro, d_mnt, d_clr, d_dirty, d_led;
+    always @(posedge sys_clk) drive_act <= |d_led;
     wire [31:0] d_sz0, d_sz1, d_bs0, d_bs1;
     wire       d_ev_tgl, d_ev_unit;
     wire [7:0] d_ev_chunk;

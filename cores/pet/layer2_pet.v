@@ -257,14 +257,14 @@ module layer2_pet #(
     output wire av_v60
 );
 
-    wire p_running;
+    wire p_running, p_drive_act;
     wire tp_motor_on, tp_write, tp_sense_pull;
     wire [7:0] tp_pin;
     // every pause stops the whole machine: the app's C64_STOP (app_stop), the JTAG pause (machine_ctl[1]) and the host's halts
     pet_core pet (
         .drv_tgl(drv_tgl), .drv_addr(drv_addr), .drv_we(drv_we), .drv_wdata(drv_wdata), .drv_be(drv_be), .drv_done_tgl(drv_done_tgl), .drv_rdata(drv_done_rdata),
         .sys_clk(sys_clk), .sys_rst(sys_rst), .cpu_clk(cpu_clk), .mclk(mclk), .ui_clk(ui_clk), .ui_rst(ui_rst),
-        .reset_req(core_reset_req), .halt_req(c64_halt_req | machine_ctl[1] | app_stop | mc_halt_s[1]), .halted(c64_halted), .running(p_running),
+        .reset_req(core_reset_req), .halt_req(c64_halt_req | machine_ctl[1] | app_stop | mc_halt_s[1]), .halted(c64_halted), .running(p_running), .drive_act(p_drive_act),
         .keys(c64_keys), .joy1(c64_joy1), .joy2(c64_joy2),
         .dma_req_tgl(dma_req_tgl), .dma_addr(dma_addr), .dma_we(dma_we), .dma_wdata(dma_wdata), .dma_rom(dma_rom),
         .dma_done_tgl(dma_done_tgl), .dma_rdata(dma_rdata_q), .dbg_busy(dbg_re | dbg_we),
@@ -312,7 +312,7 @@ module layer2_pet #(
     assign drv_clk_o = 1'b1;
     assign drv_data_o = 1'b1;
     assign drive_dbg = 256'd0;
-    assign drive_leds_n = 3'b111;
+    assign drive_leds_n = {2'b11, !p_drive_act};  // the IEEE unit's activity as the floppy lamp; no hard disk, no machine lamp
     assign c64_atn_o = 1'b1;
     assign c64_clk_o = 1'b1;
     assign c64_data_o = 1'b1;
