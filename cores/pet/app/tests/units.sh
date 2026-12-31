@@ -21,7 +21,7 @@ petapp run pet_hotkeys test_hotkeys.cc $PETD
 petapp run pet_cut test_pet_cut.cc $PETD
 # T239.5 D13: every key of its menu against its golden (pet_keywalk: golden/keywalk_pet.txt, ids_pet.txt) and its declaration over the API (pet_uicover), TEST_APP_PET
 petapp run pet_keywalk test_keywalk.cc libfiles.cc instfiles.cc instcore.cc $PETD
-petapp run pet_uicover test_uicover.cc uiapp.cc libfiles.cc $SVC $PETD
+petapp run pet_uicover test_uicover.cc uiapp.cc libfiles.cc appdlg.cc $SVC $PETD
 # the PET's rows of the host's ROM table: gen_romreq built as the PET's app, its rows in the host's table
 t_romreq_pet() {
   local INC=("${INC_PET[@]}") CORE_TESTS="$TESTS_PET" APPLIB="$PETLIB"
