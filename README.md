@@ -4,11 +4,24 @@ The Commodore PET / CBM series for TRX64U MultiCore on the C64 Ultimate and the 
 
 | Core | Folder | Version |
 |---|---|---|
-| Commodore PET | `cores/pet/` | 0.5.0 |
+| Commodore PET | `cores/pet/` | 0.6.0 |
 
 Each core is a large core: its own bitstream, its own `.cor`, its own app. State in the registry: maintained.
 
 The PET with 40 and 80 columns, its IEEE-488 drive and the datasette port. The picture goes to HDMI and to the A/V port.
+
+## New in 0.6.0
+
+Built with SDK 0.11.0. The LED choice, `Sync pause` and `Confirm time` are set in MultiCore host 0.4.1.
+
+- **Case LEDs**: in F8 of the host (`LED 1` to `LED 3`) you choose what each LED shows. `Drive` follows the activity of the PET's IEEE-488 drives (they lit no LED before).
+- **Optical S/PDIF**: the sound also comes out of the board's optical output.
+- **Steadier picture for capture devices**: the vertical sync now starts together with the horizontal sync.
+- **`Sync pause` and `Confirm time`** follow the host's two settings (F8 of the host): how long the output stays off when the picture mode changes, and how long `Keep this picture?` waits for a key.
+- **ROM versions**: the ROM settings name the version of a known dump, and the host's ROM import finds a known dump under any file name. Other files work as before (no checksums for the 4040 and 8250 controller ROMs).
+- **File Browser**: mark several files with SPACE and copy, move or delete them in one go, whole folders too. New: rename and new folder, and one folder up leaves the cursor on the folder you came from.
+- **Web page**: panels show the machine and the media at a glance, files can be uploaded and downloaded while the core runs, and it can ask for a bug report.
+- **Bug report**: F8, System, `Bug report` writes the report of this core to the card or stick.
 
 ## New in 0.5.0
 

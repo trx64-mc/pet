@@ -2,7 +2,7 @@
 id           = "pet"
 name         = "Commodore PET"
 short        = "PET"
-version      = "0.5.0"
+version      = "0.6.0"
 parts        = ["t50", "t100"]
 experimental = false
 layer2_extra = ["av_v60"]
