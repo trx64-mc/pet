@@ -492,3 +492,98 @@ ext = ".tap"
   op = "pet.tape_insert"
   bind = [ { arg = "path", file = true }, { arg = "play", int = 1 } ]
   closes_menu = true
+
+# T389 D10, D11: what the web page and a terminal show of this core (record 12 of the .cor, api.md 10.2, 10.3)
+[[panel]]
+title = "MACHINE"
+rows = [
+  { label = "Model", setting = "Model (at next reset)" },
+  { label = "RAM", setting = "RAM (at next reset)" },
+  { label = "CPU speed", setting = "CPU speed" },
+  { label = "Refresh rate", setting = "Picture rate" },
+  { label = "Picture", state = "video.line" },
+  { label = "Up", state = "machine.uptime" },
+]
+
+[[panel]]
+title = "MEDIA"
+rows = [
+  { label = "Program", state = "pet.program" },
+  { label = "Drive 8", state = "pet.drive8" },
+  { label = "Drive 8.1", state = "pet.drive81" },
+  { label = "Tape", state = "pet.tape.image" },
+  { label = "SD", state = "media.sd" },
+  { label = "USB0", state = "media.usb0" },
+]
+
+[[command]]
+op = "pet.run_prg"
+title = "Run a program"
+help = "Resets the machine, loads a PRG file and starts it."
+word = "/run"
+
+[[command]]
+op = "pet.load_prg"
+title = "Load a program"
+help = "Loads a PRG file into memory, without a reset and without a start."
+word = "/loadprg"
+
+[[command]]
+op = "pet.mount_d0"
+title = "Mount in drive 8"
+help = "Puts a disk image into drive 8."
+word = "/mount8"
+
+[[command]]
+op = "pet.mount_d1"
+title = "Mount in drive 8.1"
+help = "Puts a disk image into drive 8.1."
+word = "/mount81"
+
+[[command]]
+op = "pet.mount_run"
+title = "Mount and run"
+help = "Puts a disk image into drive 8 and starts it."
+word = "/rundisk"
+
+[[command]]
+op = "pet.eject_d0"
+title = "Eject drive 8"
+help = "Takes the disk out of drive 8."
+word = "/eject8"
+
+[[command]]
+op = "pet.eject_d1"
+title = "Eject drive 8.1"
+help = "Takes the disk out of drive 8.1."
+word = "/eject81"
+
+[[command]]
+op = "pet.tape_insert"
+title = "Insert a tape"
+help = "Puts a TAP file into the datasette; play 1 presses PLAY, 0 does not."
+word = "/tape"
+
+[[command]]
+op = "pet.tape_play"
+title = "Tape: play"
+help = "Presses PLAY on the datasette."
+word = "/play"
+
+[[command]]
+op = "pet.tape_stop"
+title = "Tape: stop"
+help = "Presses STOP on the datasette."
+word = "/tapestop"
+
+[[command]]
+op = "pet.tape_rewind"
+title = "Tape: rewind"
+help = "Rewinds the tape."
+word = "/rewind"
+
+[[command]]
+op = "pet.tape_eject"
+title = "Tape: eject"
+help = "Takes the tape out of the datasette."
+word = "/tapeeject"
