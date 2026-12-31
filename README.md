@@ -15,13 +15,12 @@ The PET with 40 and 80 columns, its IEEE-488 drive and the datasette port. The p
 Built with SDK 0.11.0. The LED choice, `Sync pause` and `Confirm time` are set in MultiCore host 0.4.1.
 
 - **Case LEDs**: in F8 of the host (`LED 1` to `LED 3`) you choose what each LED shows. `Drive` follows the activity of the PET's IEEE-488 drives (they lit no LED before).
-- **Optical S/PDIF**: the sound also comes out of the board's optical output.
+- **Optical sound**: the 3.5 mm audio jack is also an optical S/PDIF output (a mini-TOSLINK cable). It carries the sound of the core.
 - **Steadier picture for capture devices**: the vertical sync now starts together with the horizontal sync.
 - **`Sync pause` and `Confirm time`** follow the host's two settings (F8 of the host): how long the output stays off when the picture mode changes, and how long `Keep this picture?` waits for a key.
-- **ROM versions**: the ROM settings name the version of a known dump, and the host's ROM import finds a known dump under any file name. Other files work as before (no checksums for the 4040 and 8250 controller ROMs).
-- **File Browser**: mark several files with SPACE and copy, move or delete them in one go, whole folders too. New: rename and new folder, and one folder up leaves the cursor on the folder you came from.
-- **Web page**: panels show the machine and the media at a glance, files can be uploaded and downloaded while the core runs, and it can ask for a bug report.
-- **Bug report**: F8, System, `Bug report` writes the report of this core to the card or stick.
+- **ROM versions**: the menu names a known dump, and the host's ROM import (F8 System > `Cores and ROMs`, key **I**) finds such a dump under any file name. No file is refused for its checksum. (There are no checksums for the 4040 and 8250 controller ROMs.)
+- **A folder up** in the File Browser puts the cursor on the folder you came from.
+- **Web page and scripts**: status panels show the machine and the media, the core describes its own operations, and files can be uploaded and downloaded while the core runs.
 
 ## New in 0.5.0
 
